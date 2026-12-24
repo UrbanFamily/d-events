@@ -6,7 +6,7 @@
 
 export const translations = {
   hu: {
-    nav: { about: "Bemutatkozás", services: "Szolgáltatások", prices: "Árak", gallery: "Galéria", testimonials: "Vélemények", contact: "Kapcsolat" },
+    nav: { about: "Bemutatkozás", services: "Szolgáltatások", prices: "Árak", gallery: "Galéria", contact: "Kapcsolat" },
     hero: {
       tagline: "Minden pillanat tökéletes legyen",
       subtitle: "Esküvő & Rendezvényszervezés",
@@ -23,9 +23,6 @@ export const translations = {
         "Rendezvényeket tíz éve szervezek, és esküvőszervezői oklevelet is szereztem, mert hiszem, hogy egy ilyen fontos nap a legjobb szakértelmet érdemli. Megtanultam, hogy a legszebb ünnepek mögött mindig ott van valaki, aki figyel. Aki észreveszi, ha a nagymamának nincs széke, ha késik a torta, vagy ha a vőlegénynek jól jönne egy pohár víz a szertartás előtt.",
         "Én szeretnék ez a valaki lenni az Önök esküvőjén, keresztelőjén, születésnapján vagy céges ünnepén.",
       ],
-      stat1: { number: 200, suffix: "+", label: "Sikeres rendezvény" },
-      stat2: { number: 10, suffix: "+", label: "Év tapasztalat" },
-      stat3: { number: 98, suffix: "%", label: "Elégedett ügyfél" },
     },
     process: {
       label: "Folyamatunk",
@@ -46,19 +43,6 @@ export const translations = {
         { title: "Magánrendezvények", desc: "Születésnapok, évfordulók, keresztelők — személyre szabott ünnepségek." },
         { title: "Dekoráció & Styling", desc: "Egyedi virágkompozíciók, tematikus dekorációk, helyszínkialakítás." },
       ],
-    },
-    partners: {
-      label: "Partnereink",
-      title: "Megbízható szakértői hálózat",
-      subtitle: "Gondosan válogatott partnereinkkel garantáljuk a tökéletes kivitelezést.",
-      items: ["Bella Florista", "Studio Light Photography", "Gourmet Catering Kft.", "Royal Music Group", "Luxury Venues Kft.", "Arte Décor Studio"],
-    },
-    beforeAfter: {
-      label: "Átalakulás",
-      title: "A helyszín, ahogy mi látjuk",
-      subtitle: "Húzza a csúszkát és nézze meg a különbséget.",
-      before: "Üres helyszín",
-      after: "D-Events varázslata",
     },
     gallery: {
       label: "Galéria",
@@ -86,15 +70,6 @@ export const translations = {
         { q: "Mi történik, ha változik a vendégszám?", a: "Rugalmasan alkalmazkodunk a változásokhoz. Az esetleges módosításokat a rendezvény előtt legalább 3–4 héttel jelezheti — ekkor még legtöbbször minden megoldható." },
       ],
     },
-    testimonials: {
-      label: "Vélemények",
-      title: "Amit ügyfeleink mondanak",
-      items: [
-        { text: "A D-Events csapata minden várakozásunkat felülmúlta. Az esküvőnk tökéletes volt — minden részlet gondosan megtervezve, minden pillanat varázslatos.", name: "Kovács Anna & Péter", role: "Esküvői pár, 2024" },
-        { text: "Céges gálánkat a D-Events szervezte, és a visszajelzések messze felülmúlták az eddigieket. Profi, kreatív, megbízható csapat.", name: "Dr. Nagy Gábor", role: "Ügyvezető, TechHub Kft." },
-        { text: "Anyám 70. születésnapját egy álommá varázsolták. Minden vendégünk lenyűgözve távozott. Szívből ajánlom mindenkinek.", name: "Szabó Eszter", role: "Magánrendezvény, 2023" },
-      ],
-    },
     contact: {
       label: "Kapcsolat",
       title: "Kezdjük el együtt tervezni",
@@ -109,7 +84,7 @@ export const translations = {
     sticky: "Álmai rendezvénye csak egy lépésre van.",
   },
   en: {
-    nav: { about: "About", services: "Services", prices: "Prices", gallery: "Gallery", testimonials: "Testimonials", contact: "Contact" },
+    nav: { about: "About", services: "Services", prices: "Prices", gallery: "Gallery", contact: "Contact" },
     hero: {
       tagline: "Every moment, perfectly crafted",
       subtitle: "Wedding & Event Planning",
@@ -126,9 +101,6 @@ export const translations = {
         "I have been organising events for ten years, and I also earned a wedding planner's diploma, because I believe a day this important deserves the best expertise. I've learned that behind the most beautiful celebrations there is always someone paying attention. Someone who notices when grandma has no chair, when the cake is late, or when the groom could use a glass of water before the ceremony.",
         "I would like to be that someone at your wedding, christening, birthday or company celebration.",
       ],
-      stat1: { number: 200, suffix: "+", label: "Successful events" },
-      stat2: { number: 10, suffix: "+", label: "Years experience" },
-      stat3: { number: 98, suffix: "%", label: "Satisfied clients" },
     },
     process: {
       label: "Our Process",
@@ -149,19 +121,6 @@ export const translations = {
         { title: "Private Celebrations", desc: "Birthdays, anniversaries, christenings — bespoke celebrations." },
         { title: "Décor & Styling", desc: "Custom floral arrangements, thematic décor, venue dressing." },
       ],
-    },
-    partners: {
-      label: "Our Partners",
-      title: "A trusted network of experts",
-      subtitle: "Our carefully selected partners guarantee flawless execution.",
-      items: ["Bella Florista", "Studio Light Photography", "Gourmet Catering", "Royal Music Group", "Luxury Venues", "Arte Décor Studio"],
-    },
-    beforeAfter: {
-      label: "Transformation",
-      title: "The venue as we see it",
-      subtitle: "Drag the slider to see the difference.",
-      before: "Empty venue",
-      after: "D-Events magic",
     },
     gallery: {
       label: "Gallery",
@@ -187,15 +146,6 @@ export const translations = {
         { q: "How does the quote process work?", a: "The first consultation is free and non-binding. Afterwards, we send a personalised proposal within 3–5 working days, which can be adjusted as needed." },
         { q: "Can you work with a tighter budget?", a: "Absolutely. We offer different service packages that we tailor to your needs and budget. We always maximise value for money." },
         { q: "What if the guest count changes?", a: "We adapt flexibly to changes. Any adjustments notified at least 3–4 weeks before the event can almost always be accommodated." },
-      ],
-    },
-    testimonials: {
-      label: "Testimonials",
-      title: "What our clients say",
-      items: [
-        { text: "The D-Events team exceeded every expectation. Our wedding was perfect — every detail thoughtfully planned, every moment magical.", name: "Anna & Péter Kovács", role: "Wedding couple, 2024" },
-        { text: "D-Events organised our corporate gala and the feedback far surpassed anything we'd received before. Professional, creative, reliable.", name: "Dr. Gábor Nagy", role: "CEO, TechHub Ltd." },
-        { text: "They turned my mother's 70th birthday into a dream. Every guest left in awe. I wholeheartedly recommend them to everyone.", name: "Eszter Szabó", role: "Private event, 2023" },
       ],
     },
     contact: {

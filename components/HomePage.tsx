@@ -4,7 +4,7 @@ import { useState, useEffect, useRef } from "react"
 import Link from "next/link"
 import {
   Menu, X, ChevronDown, ChevronLeft, ChevronRight,
-  Heart, Star, Phone, Mail, MapPin, Share2, ArrowRight,
+  Heart, Phone, Mail, MapPin, Share2, ArrowRight,
 } from "lucide-react"
 import { translations, galleryByType, formatBudget, type Lang } from "@/lib/home-content"
 import { SERVICES } from "@/lib/services"
@@ -12,42 +12,6 @@ import { SITE } from "@/lib/site"
 import { PriceList, TravelFees } from "@/components/Prices"
 import { pricing } from "@/lib/pricing"
 import QuoteWizard, { type EventType } from "@/components/QuoteWizard"
-
-// ─── Animated counter ─────────────────────────────────────────────────────────
-
-function AnimatedCounter({ target, suffix }: { target: number; suffix: string }) {
-  const [count, setCount] = useState(0)
-  const ref = useRef<HTMLDivElement>(null)
-  const started = useRef(false)
-
-  useEffect(() => {
-    const el = ref.current
-    if (!el) return
-    const obs = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting && !started.current) {
-        started.current = true
-        const duration = 1800
-        const steps = 60
-        const increment = target / steps
-        let current = 0
-        const timer = setInterval(() => {
-          current += increment
-          if (current >= target) { setCount(target); clearInterval(timer) }
-          else setCount(Math.floor(current))
-        }, duration / steps)
-      }
-    }, { threshold: 0.5 })
-    obs.observe(el)
-    return () => obs.disconnect()
-  }, [target])
-
-  return (
-    <div ref={ref} className="text-3xl md:text-4xl text-[#C9A84C]"
-      style={{ fontFamily: "var(--font-cormorant), Georgia, serif", fontStyle: "italic" }}>
-      {count}{suffix}
-    </div>
-  )
-}
 
 // ─── Scroll reveal ────────────────────────────────────────────────────────────
 
@@ -180,46 +144,6 @@ function StickyCtaBar({ ctaText, stickyText, visible }: { ctaText: string; stick
   )
 }
 
-// ─── Before / After slider ────────────────────────────────────────────────────
-
-function BeforeAfterSlider({ beforeLabel, afterLabel }: { beforeLabel: string; afterLabel: string }) {
-  const [pos, setPos] = useState(50)
-  const p = Math.max(1, Math.min(99, pos))
-
-  return (
-    <div className="relative overflow-hidden select-none ba-slider" style={{ aspectRatio: "4/3" }}>
-      {/* After image */}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1400&q=80"
-        alt={afterLabel} className="absolute inset-0 w-full h-full object-cover" />
-      {/* Before image — clipped from left */}
-      <div className="absolute inset-0 overflow-hidden" style={{ width: `${p}%` }}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1400&q=80"
-          alt={beforeLabel} className="absolute inset-0 h-full object-cover"
-          style={{ width: `${(10000 / p).toFixed(2)}%`, maxWidth: "none" }} />
-      </div>
-      {/* Labels */}
-      <div className="absolute top-4 left-4 text-white text-xs tracking-widest px-3 py-1.5 uppercase pointer-events-none"
-        style={{ background: "rgba(44,44,44,0.6)" }}>{beforeLabel}</div>
-      <div className="absolute top-4 right-4 text-white text-xs tracking-widest px-3 py-1.5 uppercase pointer-events-none"
-        style={{ background: "rgba(201,168,76,0.75)" }}>{afterLabel}</div>
-      {/* Divider */}
-      <div className="absolute top-0 bottom-0 w-px bg-white/70 pointer-events-none" style={{ left: `${p}%`, transform: "translateX(-50%)" }}>
-        <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-white shadow-xl flex items-center justify-center gap-px">
-          <ChevronLeft className="w-3 h-3 text-[#2C2C2C]" />
-          <ChevronRight className="w-3 h-3 text-[#2C2C2C]" />
-        </div>
-      </div>
-      {/* Invisible range input for drag interaction */}
-      <input type="range" min={0} max={100} value={pos}
-        onChange={(e) => setPos(Number(e.target.value))}
-        className="absolute inset-0 w-full h-full opacity-0 cursor-col-resize"
-        style={{ zIndex: 10 }} />
-    </div>
-  )
-}
-
 // ─── Page ─────────────────────────────────────────────────────────────────────
 
 // The estimator's event types, in its order, as the wizard names them.
@@ -252,7 +176,6 @@ export default function HomePage({ lang }: { lang: Lang }) {
     { href: "#services", label: t.nav.services },
     { href: "#prices", label: t.nav.prices },
     { href: "#gallery", label: t.nav.gallery },
-    { href: "#testimonials", label: t.nav.testimonials },
     ...(lang === "hu" ? [{ href: "/blog", label: "Blog" }] : []),
     { href: "#contact", label: t.nav.contact },
   ]
@@ -342,25 +265,11 @@ export default function HomePage({ lang }: { lang: Lang }) {
             <SectionHeading>{t.about.title}</SectionHeading>
             <GoldDivider />
           </Reveal>
-          <div className="grid md:grid-cols-2 gap-16 items-center">
-            <Reveal delay={100}>
-              <div className="space-y-6">
-                {t.about.paragraphs.map((p, i) => (
-                  <p key={i} className={`text-[#5a5a5a] leading-relaxed ${i === 0 ? "text-lg" : ""}`}>{p}</p>
-                ))}
-              </div>
-            </Reveal>
-            <Reveal delay={200}>
-              <div className="grid grid-cols-3 gap-3 sm:gap-6">
-                {[t.about.stat1, t.about.stat2, t.about.stat3].map((s) => (
-                  <div key={s.label} className="text-center px-1 py-6 sm:p-6 border border-[#C9A84C]/20 bg-[#faf7f2]">
-                    <AnimatedCounter target={s.number} suffix={s.suffix} />
-                    <div className="text-[11px] sm:text-xs text-[#5a5a5a] tracking-normal sm:tracking-wider uppercase leading-tight mt-2">{s.label}</div>
-                  </div>
-                ))}
-              </div>
-            </Reveal>
-          </div>
+          <Reveal delay={100} className="max-w-3xl mx-auto space-y-6">
+            {t.about.paragraphs.map((p, i) => (
+              <p key={i} className={`text-[#5a5a5a] leading-relaxed ${i === 0 ? "text-lg" : ""}`}>{p}</p>
+            ))}
+          </Reveal>
         </div>
       </section>
 
@@ -443,47 +352,8 @@ export default function HomePage({ lang }: { lang: Lang }) {
         </div>
       </section>
 
-      {/* ── PARTNERS ── */}
-      <section className="py-12 md:py-20 px-6 bg-white border-t border-[#C9A84C]/10">
-        <div className="max-w-6xl mx-auto">
-          <Reveal className="text-center mb-12">
-            <SectionLabel>{t.partners.label}</SectionLabel>
-            <SectionHeading>{t.partners.title}</SectionHeading>
-            <p className="text-sm text-[#5a5a5a] mt-3">{t.partners.subtitle}</p>
-          </Reveal>
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-6">
-            {t.partners.items.map((name, i) => (
-              <Reveal key={i} delay={i * 60}>
-                <div className="flex flex-col items-center justify-center py-6 px-3 border border-[#C9A84C]/15 hover:border-[#C9A84C]/40 transition-colors group">
-                  <div className="w-6 h-px mb-3" style={{ background: "#C9A84C" }} />
-                  <p className="text-xs text-center text-[#5a5a5a] group-hover:text-[#2C2C2C] transition-colors leading-snug tracking-wide"
-                    style={{ fontFamily: "var(--font-cormorant), Georgia, serif", fontSize: "0.85rem" }}>
-                    {name}
-                  </p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── BEFORE / AFTER ── */}
-      <section className="py-16 md:py-28 px-6" style={{ background: "#f5ede0" }}>
-        <div className="max-w-5xl mx-auto">
-          <Reveal className="text-center mb-12">
-            <SectionLabel>{t.beforeAfter.label}</SectionLabel>
-            <SectionHeading>{t.beforeAfter.title}</SectionHeading>
-            <p className="text-sm text-[#5a5a5a] mt-3">{t.beforeAfter.subtitle}</p>
-            <GoldDivider />
-          </Reveal>
-          <Reveal>
-            <BeforeAfterSlider beforeLabel={t.beforeAfter.before} afterLabel={t.beforeAfter.after} />
-          </Reveal>
-        </div>
-      </section>
-
       {/* ── GALLERY with tabs + lightbox ── */}
-      <section id="gallery" className="py-16 md:py-28 px-6 bg-white">
+      <section id="gallery" className="py-16 md:py-28 px-6" style={{ background: "#f5ede0" }}>
         <div className="max-w-6xl mx-auto">
           <Reveal className="text-center mb-10">
             <SectionLabel>{t.gallery.label}</SectionLabel>
@@ -616,32 +486,6 @@ export default function HomePage({ lang }: { lang: Lang }) {
         </div>
       </section>
 
-      {/* ── TESTIMONIALS ── */}
-      <section id="testimonials" className="py-16 md:py-28 px-6" style={{ background: "linear-gradient(135deg,#2c2c2c,#3d3320)" }}>
-        <div className="max-w-6xl mx-auto">
-          <Reveal className="text-center mb-16">
-            <SectionLabel>{t.testimonials.label}</SectionLabel>
-            <SectionHeading light>{t.testimonials.title}</SectionHeading>
-            <GoldDivider />
-          </Reveal>
-          <div className="grid md:grid-cols-3 gap-8">
-            {t.testimonials.items.map((item, i) => (
-              <Reveal key={i} delay={i * 120}>
-                <div className="p-8 border border-[#C9A84C]/20 bg-white/5 h-full flex flex-col">
-                  <div className="flex gap-1 mb-4">{[...Array(5)].map((_, j) => <Star key={j} className="w-3 h-3 text-[#C9A84C] fill-[#C9A84C]" />)}</div>
-                  <p className="text-white/80 text-sm leading-relaxed mb-6 italic flex-1">&ldquo;{item.text}&rdquo;</p>
-                  <div>
-                    <div className="h-px mb-4" style={{ background: "linear-gradient(90deg,#C9A84C,transparent)" }} />
-                    <div className="text-white font-medium text-sm">{item.name}</div>
-                    <div className="text-[#C9A84C]/70 text-xs tracking-wider mt-0.5">{item.role}</div>
-                  </div>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* ── CONTACT ── */}
       <section id="contact" className="py-16 md:py-28 px-6 bg-[#faf7f2]">
         <div className="max-w-6xl mx-auto">
@@ -750,7 +594,6 @@ export default function HomePage({ lang }: { lang: Lang }) {
         }
         @media (max-width: 768px) {
           .gallery-grid { grid-auto-rows: 140px !important; }
-          .ba-slider { aspect-ratio: 3/2 !important; }
         }
       `}</style>
 
