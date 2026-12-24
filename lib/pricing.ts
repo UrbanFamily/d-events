@@ -34,7 +34,7 @@ export const pricing = {
       intro: "Budapest teljes területén és Szigetszentmiklós 30 km-es körzetében díjmentes. Ezen túl a kiszállási díjat Szigetszentmiklóstól számoljuk.",
       rows: [
         { distance: "Budapest és környéke", fee: "benne van az árban" },
-        { distance: "30–60 km", fee: "egyszeri átalány: koordinációnál 15 000 Ft, teljes szervezésnél 30 000 Ft" },
+        { distance: "30–60 km", fee: "egyszeri átalány minden szolgáltatásnál: koordinációnál 15 000 Ft, szervezésnél 30 000 Ft" },
         { distance: "60 km felett", fee: "150 Ft/km, oda-vissza, minden személyes alkalomra" },
       ],
     },
@@ -55,7 +55,7 @@ export const pricing = {
       intro: "Travel is free throughout Budapest and within 30 km of Szigetszentmiklós. Beyond that, the travel fee is calculated from Szigetszentmiklós.",
       rows: [
         { distance: "Budapest and surroundings", fee: "included in the price" },
-        { distance: "30–60 km", fee: "one-off flat fee: HUF 15,000 for coordination, HUF 30,000 for full planning" },
+        { distance: "30–60 km", fee: "one-off flat fee for every service: HUF 15,000 for coordination, HUF 30,000 for planning" },
         { distance: "Over 60 km", fee: "HUF 150/km, both ways, for each in-person occasion" },
       ],
     },

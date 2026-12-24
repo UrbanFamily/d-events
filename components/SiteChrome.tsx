@@ -64,6 +64,7 @@ export function SiteFooter() {
           <p className="text-xs tracking-[0.2em] uppercase text-[#C9A84C] mb-4">Kapcsolat</p>
           <ul className="space-y-2">
             <li><a href={`mailto:${SITE.contactEmail}`} className="hover:text-white">{SITE.contactEmail}</a></li>
+            <li><a href={`tel:${SITE.phone.tel}`} className="hover:text-white">{SITE.phone.display}</a></li>
             <li>{SITE.locality}, {SITE.region}</li>
             <li><Link href="/ajanlatkeres" className="hover:text-white">Ajánlatkérés</Link></li>
             <li><Link href="/blog" className="hover:text-white">Blog</Link></li>

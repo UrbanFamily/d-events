@@ -660,7 +660,7 @@ export default function HomePage({ lang }: { lang: Lang }) {
                 <div className="space-y-6">
                   {[
                     { icon: <MapPin className="w-4 h-4" />, text: t.contact.address },
-                    { icon: <Phone className="w-4 h-4" />, text: t.contact.phoneNum },
+                    { icon: <Phone className="w-4 h-4" />, text: <a href={`tel:${SITE.phone.tel}`} className="hover:text-[#A07830]">{SITE.phone.display}</a> },
                     { icon: <Mail className="w-4 h-4" />, text: <a href={`mailto:${SITE.contactEmail}`} className="hover:text-[#A07830]">{SITE.contactEmail}</a> },
                   ].map((item, i) => (
                     <div key={i} className="flex items-center gap-4">

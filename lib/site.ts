@@ -6,7 +6,8 @@ export const SITE = {
   name: "D-Events",
   url: "https://d-events.hu",
   /** Where inquiries are delivered and the address shown on the site. */
-  contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "u.andras07@gmail.com",
+  contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "nemeth.dori93@gmail.com",
+  phone: { display: "+36 30 178 3041", tel: "+36301783041" },
   locality: "Szigetszentmiklós",
   region: "Pest megye",
   country: "HU",
