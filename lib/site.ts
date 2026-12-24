@@ -6,12 +6,13 @@ export const SITE = {
   name: "D-Events",
   url: "https://d-events.hu",
   /** Where inquiries are delivered and the address shown on the site. */
-  contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "u.andras07@gmail.com",
+  contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "nemeth.dori93@gmail.com",
+  phone: { display: "+36 30 178 3041", tel: "+36301783041" },
   locality: "Szigetszentmiklós",
   region: "Pest megye",
   country: "HU",
   /** Where the business takes events; used in copy and in structured data. */
-  areaServed: ["Budapest", "Pest megye", "Szigetszentmiklós", "Csepel-sziget", "Érd", "Budaörs", "Gödöllő", "Szentendre"],
+  areaServed: ["Magyarország", "Budapest", "Pest megye", "Szigetszentmiklós", "Csepel-sziget", "Érd", "Budaörs", "Gödöllő", "Szentendre"],
   /**
    * Social profiles. Empty until real ones exist: a link to "#" is a dead end
    * for a visitor and an empty sameAs tells Google nothing.

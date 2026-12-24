@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     template: "%s | D-Events",
   },
   description:
-    "Esküvőszervező és rendezvényszervező csapat Szigetszentmiklóson: esküvők, céges rendezvények, magánünnepek és dekoráció Budapesten és Pest megyében. Kérjen ajánlatot!",
+    "Esküvőszervező és rendezvényszervező csapat Szigetszentmiklóson: esküvők, céges rendezvények, magánünnepek és dekoráció Budapesten és országszerte. Kérjen ajánlatot!",
   applicationName: SITE.name,
   alternates: {
     canonical: "/",

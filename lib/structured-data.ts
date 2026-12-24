@@ -1,8 +1,7 @@
 import { SITE, absoluteUrl } from "@/lib/site"
 
 // Structured data shared by the pages. Only facts that are true belong here:
-// no telephone (the one on the page is a placeholder) and no ratings (Google
-// forbids marking up reviews that are not real customer reviews).
+// no ratings (Google forbids marking up reviews that are not real customer reviews).
 
 export const businessId = absoluteUrl("/#business")
 
@@ -13,10 +12,11 @@ export const localBusiness = () => ({
   name: SITE.name,
   url: SITE.url,
   email: SITE.contactEmail,
+  telephone: SITE.phone.tel,
   image: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80",
   logo: absoluteUrl("/logo.svg"),
   description:
-    "Esküvőszervezés, céges és magánrendezvények szervezése, dekoráció Budapesten, Szigetszentmiklóson és Pest megyében.",
+    "Esküvőszervezés, céges és magánrendezvények szervezése, dekoráció Budapesten és az ország egész területén.",
   address: {
     "@type": "PostalAddress",
     addressLocality: SITE.locality,

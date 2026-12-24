@@ -5,7 +5,7 @@ import { SITE } from "@/lib/site"
 
 export const metadata: Metadata = {
   title: "Ajánlatkérés – esküvő és rendezvényszervezés",
-  description: "Kérjen személyre szabott ajánlatot esküvőre, céges vagy magánrendezvényre Budapesten és Pest megyében. Egy perc, 24 órán belül válaszolunk.",
+  description: "Kérjen személyre szabott ajánlatot esküvőre, céges vagy magánrendezvényre Budapesten és országszerte. Egy perc, 24 órán belül válaszolunk.",
   alternates: { canonical: "/ajanlatkeres" },
 }
 
