@@ -11,7 +11,7 @@ export const SITE = {
   region: "Pest megye",
   country: "HU",
   /** Where the business takes events; used in copy and in structured data. */
-  areaServed: ["Budapest", "Pest megye", "Szigetszentmiklós", "Csepel-sziget", "Érd", "Budaörs", "Gödöllő", "Szentendre"],
+  areaServed: ["Magyarország", "Budapest", "Pest megye", "Szigetszentmiklós", "Csepel-sziget", "Érd", "Budaörs", "Gödöllő", "Szentendre"],
   /**
    * Social profiles. Empty until real ones exist: a link to "#" is a dead end
    * for a visitor and an empty sameAs tells Google nothing.

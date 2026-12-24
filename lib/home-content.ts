@@ -6,7 +6,7 @@
 
 export const translations = {
   hu: {
-    nav: { about: "Rólunk", services: "Szolgáltatások", gallery: "Galéria", testimonials: "Vélemények", contact: "Kapcsolat" },
+    nav: { about: "Bemutatkozás", services: "Szolgáltatások", prices: "Árak", gallery: "Galéria", testimonials: "Vélemények", contact: "Kapcsolat" },
     hero: {
       tagline: "Minden pillanat tökéletes legyen",
       subtitle: "Esküvő & Rendezvényszervezés",
@@ -15,10 +15,14 @@ export const translations = {
       ctaSecondary: "Galériánk",
     },
     about: {
-      label: "Rólunk",
-      title: "Ahol az álmok valósággá válnak",
-      p1: "A D-Events csapata hisz abban, hogy minden rendezvény egyedi történet. Legyen szó intim esküvőről, nagyszabású céges gáláról vagy bensőséges születésnapi ünnepségről — mi minden részletet átgondolunk, hogy Ön csak az élményre figyeljen.",
-      p2: "Több mint tíz évnyi tapasztalatunkkal és gondosan válogatott partnereinkkel garantáljuk, hogy napja maradandó emlék marad.",
+      label: "Bemutatkozás",
+      title: "Önök ünnepelnek, én vigyázok a napjukra",
+      paragraphs: [
+        "Urbán Dóra vagyok, esküvő- és rendezvényszervező.",
+        "Van egy pillanat, amiért ezt csinálom. Amikor már minden a helyén van: a virágok, a fények, a vendégek. Nyílik az ajtó, és a pár csak annyit lát, hogy minden pontosan olyan, ahogy elképzelte. Nem kell tudniuk, hány telefonhívás, lista és B terv áll mögötte. Elég, ha ott vannak a saját napjukon, és jól érzik magukat.",
+        "Rendezvényeket tíz éve szervezek, és esküvőszervezői oklevelet is szereztem, mert hiszem, hogy egy ilyen fontos nap a legjobb szakértelmet érdemli. Megtanultam, hogy a legszebb ünnepek mögött mindig ott van valaki, aki figyel. Aki észreveszi, ha a nagymamának nincs széke, ha késik a torta, vagy ha a vőlegénynek jól jönne egy pohár víz a szertartás előtt.",
+        "Én szeretnék ez a valaki lenni az Önök esküvőjén, keresztelőjén, születésnapján vagy céges ünnepén.",
+      ],
       stat1: { number: 200, suffix: "+", label: "Sikeres rendezvény" },
       stat2: { number: 10, suffix: "+", label: "Év tapasztalat" },
       stat3: { number: 98, suffix: "%", label: "Elégedett ügyfél" },
@@ -105,7 +109,7 @@ export const translations = {
     sticky: "Álmai rendezvénye csak egy lépésre van.",
   },
   en: {
-    nav: { about: "About", services: "Services", gallery: "Gallery", testimonials: "Testimonials", contact: "Contact" },
+    nav: { about: "About", services: "Services", prices: "Prices", gallery: "Gallery", testimonials: "Testimonials", contact: "Contact" },
     hero: {
       tagline: "Every moment, perfectly crafted",
       subtitle: "Wedding & Event Planning",
@@ -114,10 +118,14 @@ export const translations = {
       ctaSecondary: "View Gallery",
     },
     about: {
-      label: "About Us",
-      title: "Where dreams become reality",
-      p1: "The D-Events team believes every event tells a unique story. Whether it's an intimate wedding, a grand corporate gala, or a heartfelt birthday celebration — we think through every detail so you can focus on the experience.",
-      p2: "With over a decade of experience and carefully selected partners, we guarantee your day will be an unforgettable memory.",
+      label: "About Me",
+      title: "You celebrate, I look after your day",
+      paragraphs: [
+        "I'm Dóra Urbán, a wedding and event planner.",
+        "There is one moment I do this for. Everything is in its place: the flowers, the lights, the guests. The door opens, and all the couple sees is that everything is exactly as they imagined it. They don't need to know how many phone calls, lists and plan Bs are behind it. It's enough that they are there on their own day, enjoying themselves.",
+        "I have been organising events for ten years, and I also earned a wedding planner's diploma, because I believe a day this important deserves the best expertise. I've learned that behind the most beautiful celebrations there is always someone paying attention. Someone who notices when grandma has no chair, when the cake is late, or when the groom could use a glass of water before the ceremony.",
+        "I would like to be that someone at your wedding, christening, birthday or company celebration.",
+      ],
       stat1: { number: 200, suffix: "+", label: "Successful events" },
       stat2: { number: 10, suffix: "+", label: "Years experience" },
       stat3: { number: 98, suffix: "%", label: "Satisfied clients" },

@@ -16,7 +16,7 @@ export const localBusiness = () => ({
   image: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80",
   logo: absoluteUrl("/logo.svg"),
   description:
-    "Esküvőszervezés, céges és magánrendezvények szervezése, dekoráció Budapesten, Szigetszentmiklóson és Pest megyében.",
+    "Esküvőszervezés, céges és magánrendezvények szervezése, dekoráció Budapesten és az ország egész területén.",
   address: {
     "@type": "PostalAddress",
     addressLocality: SITE.locality,

@@ -2,6 +2,8 @@
 // Budapest", "céges rendezvényszervezés Pest megye" …), so each has its own
 // title, introduction, scope and questions rather than one shared template text.
 
+import { PRICE_FROM } from "@/lib/pricing"
+
 export type Service = {
   slug: string
   /** Matches the event type the quote wizard preselects. */
@@ -14,7 +16,9 @@ export type Service = {
   lead: string
   intro: string[]
   includes: string[]
-  packages: { name: string; desc: string }[]
+  /** Starting price of the whole service, when it is not set per package. */
+  priceFrom?: number
+  packages: { name: string; desc: string; priceFrom?: number }[]
   faq: { q: string; a: string }[]
 }
 
@@ -25,15 +29,15 @@ export const SERVICES: Service[] = [
     slug: "eskuvoszervezes",
     wizardType: "wedding",
     navLabel: "Esküvőszervezés",
-    title: "Esküvőszervezés Budapesten és Pest megyében",
+    title: "Esküvőszervezés Budapesten és országszerte",
     metaTitle: "Esküvőszervező Budapest és Pest megye – teljes körű esküvőszervezés",
     metaDescription:
-      "Teljes körű vagy részleges esküvőszervezés és napi koordináció Budapesten, Szigetszentmiklóson és Pest megyében. Helyszín, dekoráció, szolgáltatók – egy kapcsolattartóval.",
+      "Teljes körű vagy részleges esküvőszervezés és napi koordináció Budapesten és országszerte. Helyszín, dekoráció, szolgáltatók – egy kapcsolattartóval.",
     heroImage: img("1519741497674-611481863552"),
     lead: "A helyszínkereséstől az utolsó táncig: mi tartjuk a szálakat, Önök pedig a nagy napra figyelhetnek.",
     intro: [
       "Egy esküvő megszervezése átlagosan több száz döntést és tucatnyi szolgáltatóval való egyeztetést jelent. Esküvőszervezőként ezt a terhet vesszük le a párokról: segítünk megtalálni a stílusukhoz és keretükhöz illő helyszínt, összeállítjuk a szolgáltatói csapatot, és a nap folyamán a háttérből irányítunk mindent.",
-      "Budapesten, Szigetszentmiklóson, a Csepel-szigeten és Pest megye más településein is dolgozunk – kastélyszállótól a kerti esküvőig. Az első konzultáció ingyenes, utána személyre szabott ajánlatot küldünk.",
+      "Az ország egész területén vállalunk szervezést – kastélyszállótól a kerti esküvőig. Az első konzultáció ingyenes, utána személyre szabott ajánlatot küldünk.",
     ],
     includes: [
       "Helyszínkeresés és -bejárás, szerződéskötés előtti ellenőrzés",
@@ -44,29 +48,30 @@ export const SERVICES: Service[] = [
       "Ceremónia és lagzi levezénylése a helyszínen, a nap végéig",
     ],
     packages: [
-      { name: "Teljes körű szervezés", desc: "Az eljegyzéstől a nagy napig minden lépésben együtt dolgozunk – ajánlott, ha kevés az idő vagy sok a vendég." },
-      { name: "Részleges szervezés", desc: "Ha a helyszín és néhány szolgáltató már megvan, a hiányzó részeket és a koordinációt vesszük át." },
-      { name: "Napi koordináció", desc: "Az utolsó hetekben átvesszük a forgatókönyvet, a nagy napon pedig mi irányítunk, hogy Önöknek csak ünnepelni kelljen." },
+      { name: "Teljes körű szervezés", desc: "Az eljegyzéstől a nagy napig minden lépésben együtt dolgozunk – ajánlott, ha kevés az idő vagy sok a vendég.", priceFrom: PRICE_FROM.full },
+      { name: "Részleges szervezés", desc: "Ha a helyszín és néhány szolgáltató már megvan, a hiányzó részeket és a koordinációt vesszük át.", priceFrom: PRICE_FROM.partial },
+      { name: "Nagy napi koordináció", desc: "Az utolsó hetekben átvesszük a forgatókönyvet, a nagy napon pedig mi irányítunk, hogy Önöknek csak ünnepelni kelljen.", priceFrom: PRICE_FROM.coordination },
     ],
     faq: [
       { q: "Mennyivel előre érdemes esküvőszervezőt választani?", a: "Ideális esetben 12–18 hónappal az esküvő előtt, mert a népszerű helyszínek és szolgáltatók ennyivel előre telnek be. Rövidebb határidővel is vállalunk esküvőt, ilyenkor a rugalmasabb dátum sokat segít." },
-      { q: "Vidéki vagy Budapesten kívüli helyszínt is vállalnak?", a: "Igen. Budapesten és Pest megyében dolgozunk a legtöbbet, de ennél távolabbi helyszínre is szívesen elmegyünk – az utazási költséget az ajánlatban külön jelezzük." },
-      { q: "Hogyan áll össze az esküvőszervezés díja?", a: "A díj a választott csomagtól, a vendégszámtól és a szervezés összetettségétől függ. Az első konzultáció után tételes ajánlatot küldünk, rejtett költségek nélkül." },
+      { q: "Vidéki vagy Budapesten kívüli helyszínt is vállalnak?", a: "Igen, az ország egész területén vállalunk szervezést. Budapesten és Szigetszentmiklós 30 km-es körzetében a kiszállás díjmentes, ezen túl a fenti kiszállási díjakkal számolunk." },
+      { q: "Hogyan áll össze az esküvőszervezés díja?", a: "A nagy napi koordináció 150 000 Ft-tól, a részleges szervezés 280 000 Ft-tól, a teljes szervezés 450 000 Ft-tól indul. A pontos díj a választott csomagtól, a vendégszámtól és a szervezés összetettségétől függ. Az első konzultáció után tételes ajánlatot küldünk, rejtett költségek nélkül." },
     ],
   },
   {
     slug: "ceges-rendezvenyszervezes",
     wizardType: "corporate",
+    priceFrom: PRICE_FROM.corporate,
     navLabel: "Céges rendezvények",
-    title: "Céges rendezvényszervezés Budapesten és Pest megyében",
+    title: "Céges rendezvényszervezés Budapesten és országszerte",
     metaTitle: "Céges rendezvényszervezés Budapest – gála, csapatépítő, évzáró",
     metaDescription:
-      "Céges gálák, évzárók, csapatépítők és jubileumi rendezvények szervezése Budapesten és Pest megyében. Helyszín, catering, technika és program egy kézből.",
+      "Céges gálák, évzárók, csapatépítők és jubileumi rendezvények szervezése Budapesten és országszerte. Helyszín, catering, technika és program egy kézből.",
     heroImage: img("1540575467063-178a50c2df87"),
     lead: "Rendezvény, amire a kollégák és a partnerek is szívesen emlékeznek – határidőre, keretben.",
     intro: [
       "Egy céges rendezvény egyszerre szolgálja a csapatot, a márkát és a partnerkapcsolatokat. Mi a cél megértésével kezdünk: ünneplés, motiváció, termékbemutató vagy ügyféltalálkozó – és ehhez igazítjuk a helyszínt, a programot és a hangulatot.",
-      "Évzárókat, gálavacsorákat, csapatépítőket, jubileumi és családi napokat szervezünk Budapesten és Pest megyében, 20 fős vezetői vacsorától több száz fős rendezvényig.",
+      "Évzárókat, gálavacsorákat, csapatépítőket, jubileumi és családi napokat szervezünk Budapesten és országszerte, 20 fős vezetői vacsorától több száz fős rendezvényig.",
     ],
     includes: [
       "Briefing és célmeghatározás, rendezvénykoncepció",
@@ -90,16 +95,17 @@ export const SERVICES: Service[] = [
   {
     slug: "maganrendezveny-szervezes",
     wizardType: "private",
+    priceFrom: PRICE_FROM.family,
     navLabel: "Magánrendezvények",
     title: "Születésnap, évforduló és családi ünnep szervezése",
     metaTitle: "Magánrendezvény szervezés – születésnap, évforduló, keresztelő | Budapest",
     metaDescription:
-      "Kerek születésnapok, évfordulók, keresztelők, ballagások és meglepetésbulik szervezése Budapesten és Pest megyében, személyre szabott dekorációval.",
+      "Kerek születésnapok, évfordulók, keresztelők, ballagások és meglepetésbulik szervezése Budapesten és országszerte, személyre szabott dekorációval.",
     heroImage: img("1523438885200-e635ba2c371e"),
     lead: "Ünnep, amin a házigazda is vendég lehet.",
     intro: [
       "Egy kerek születésnap, egy évforduló vagy egy keresztelő akkor igazán felszabadult, ha a házigazdának nem a terítéken, a tortán és az időzítésen kell járnia az eszének. Mi ezt vesszük át – a meglepetésbuli titoktartásával együtt.",
-      "Otthon, kertben, étteremben vagy bérelt helyszínen is szervezünk, Budapesten, Szigetszentmiklóson és Pest megye más településein.",
+      "Otthon, kertben, étteremben vagy bérelt helyszínen is szervezünk, az ország egész területén.",
     ],
     includes: [
       "Helyszín és catering, torta és édesasztal",
@@ -126,7 +132,7 @@ export const SERVICES: Service[] = [
     title: "Esküvői és rendezvénydekoráció, helyszínberendezés",
     metaTitle: "Esküvői dekoráció és rendezvénydekoráció Budapest – virág, styling",
     metaDescription:
-      "Esküvői és rendezvénydekoráció, virágkompozíciók, asztaldíszek, ceremónia-háttér és teljes helyszínberendezés Budapesten és Pest megyében.",
+      "Esküvői és rendezvénydekoráció, virágkompozíciók, asztaldíszek, ceremónia-háttér és teljes helyszínberendezés Budapesten és országszerte.",
     heroImage: img("1469371670807-013ccf25f16a"),
     lead: "A helyszín, ahogy Önök megálmodták – az első virágtól az utolsó gyertyáig.",
     intro: [

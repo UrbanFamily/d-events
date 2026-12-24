@@ -9,6 +9,8 @@ import {
 import { translations, galleryByType, formatBudget, type Lang } from "@/lib/home-content"
 import { SERVICES } from "@/lib/services"
 import { SITE } from "@/lib/site"
+import { PriceList, TravelFees } from "@/components/Prices"
+import { pricing } from "@/lib/pricing"
 import QuoteWizard, { type EventType } from "@/components/QuoteWizard"
 
 // ─── Animated counter ─────────────────────────────────────────────────────────
@@ -248,6 +250,7 @@ export default function HomePage({ lang }: { lang: Lang }) {
   const navLinks = [
     { href: "#about", label: t.nav.about },
     { href: "#services", label: t.nav.services },
+    { href: "#prices", label: t.nav.prices },
     { href: "#gallery", label: t.nav.gallery },
     { href: "#testimonials", label: t.nav.testimonials },
     ...(lang === "hu" ? [{ href: "/blog", label: "Blog" }] : []),
@@ -263,7 +266,7 @@ export default function HomePage({ lang }: { lang: Lang }) {
         style={{ background: scrolled ? "rgba(250,247,242,0.97)" : "transparent", backdropFilter: scrolled ? "blur(8px)" : "none", borderBottom: scrolled ? "1px solid rgba(201,168,76,0.2)" : "none" }}>
         <div className="max-w-6xl mx-auto px-6 flex items-center justify-between h-16">
           <Logo inverted={!scrolled} />
-          <div className="hidden md:flex items-center gap-8">
+          <div className="hidden lg:flex items-center gap-6 xl:gap-8">
             {navLinks.map((l) => (
               <a key={l.href} href={l.href} className="text-xs tracking-[0.2em] uppercase transition-colors hover:text-[#C9A84C]"
                 style={{ color: scrolled ? "#5a5a5a" : "rgba(255,255,255,0.9)" }}>{l.label}</a>
@@ -274,7 +277,7 @@ export default function HomePage({ lang }: { lang: Lang }) {
               {otherLang.label}
             </Link>
           </div>
-          <div className="md:hidden flex items-center gap-3">
+          <div className="lg:hidden flex items-center gap-3">
             <Link href={otherLang.href} hrefLang={otherLang.hreflang} className="text-xs text-[#C9A84C] border border-[#C9A84C]/40 px-2 py-0.5 rounded-full">
               {otherLang.label}
             </Link>
@@ -284,7 +287,7 @@ export default function HomePage({ lang }: { lang: Lang }) {
           </div>
         </div>
         {menuOpen && (
-          <div className="md:hidden bg-[#faf7f2] border-t border-[#C9A84C]/20 px-6 py-4 flex flex-col gap-4">
+          <div className="lg:hidden bg-[#faf7f2] border-t border-[#C9A84C]/20 px-6 py-4 flex flex-col gap-4">
             {navLinks.map((l) => (
               <a key={l.href} href={l.href} onClick={() => setMenuOpen(false)}
                 className="text-xs tracking-[0.2em] text-[#5a5a5a] hover:text-[#C9A84C] transition-colors uppercase">{l.label}</a>
@@ -342,16 +345,17 @@ export default function HomePage({ lang }: { lang: Lang }) {
           <div className="grid md:grid-cols-2 gap-16 items-center">
             <Reveal delay={100}>
               <div className="space-y-6">
-                <p className="text-[#5a5a5a] leading-relaxed text-lg">{t.about.p1}</p>
-                <p className="text-[#5a5a5a] leading-relaxed">{t.about.p2}</p>
+                {t.about.paragraphs.map((p, i) => (
+                  <p key={i} className={`text-[#5a5a5a] leading-relaxed ${i === 0 ? "text-lg" : ""}`}>{p}</p>
+                ))}
               </div>
             </Reveal>
             <Reveal delay={200}>
-              <div className="grid grid-cols-3 gap-6">
+              <div className="grid grid-cols-3 gap-3 sm:gap-6">
                 {[t.about.stat1, t.about.stat2, t.about.stat3].map((s) => (
-                  <div key={s.label} className="text-center p-6 border border-[#C9A84C]/20 bg-[#faf7f2]">
+                  <div key={s.label} className="text-center px-1 py-6 sm:p-6 border border-[#C9A84C]/20 bg-[#faf7f2]">
                     <AnimatedCounter target={s.number} suffix={s.suffix} />
-                    <div className="text-xs text-[#5a5a5a] tracking-wider uppercase leading-tight mt-2">{s.label}</div>
+                    <div className="text-[11px] sm:text-xs text-[#5a5a5a] tracking-normal sm:tracking-wider uppercase leading-tight mt-2">{s.label}</div>
                   </div>
                 ))}
               </div>
@@ -420,6 +424,21 @@ export default function HomePage({ lang }: { lang: Lang }) {
                 </div>
               </Reveal>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── PRICES ── */}
+      <section id="prices" className="py-16 md:py-28 px-6 bg-white">
+        <div className="max-w-6xl mx-auto">
+          <Reveal className="text-center mb-14">
+            <SectionLabel>{pricing[lang].label}</SectionLabel>
+            <SectionHeading>{pricing[lang].title}</SectionHeading>
+            <GoldDivider />
+          </Reveal>
+          <div className="grid gap-12 lg:grid-cols-2 items-start">
+            <Reveal><PriceList lang={lang} /></Reveal>
+            <Reveal delay={100}><TravelFees lang={lang} /></Reveal>
           </div>
         </div>
       </section>

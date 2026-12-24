@@ -52,7 +52,7 @@ export function SiteFooter() {
         <div>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/logo.svg?v=3" alt="D·Events" width={140} height={36} className="brightness-[2] opacity-80 mb-4" />
-          <p className="leading-relaxed">Esküvő- és rendezvényszervezés {SITE.locality}ról, Budapesten és Pest megyében.</p>
+          <p className="leading-relaxed">Esküvő- és rendezvényszervezés az ország egész területén, kiszállással.</p>
         </div>
         <nav aria-label="Szolgáltatások">
           <p className="text-xs tracking-[0.2em] uppercase text-[#C9A84C] mb-4">Szolgáltatások</p>

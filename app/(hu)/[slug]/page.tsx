@@ -7,6 +7,8 @@ import { POSTS } from "@/lib/blog"
 import { SITE, absoluteUrl } from "@/lib/site"
 import { breadcrumbs, businessId } from "@/lib/structured-data"
 import JsonLd from "@/components/JsonLd"
+import { TravelFees } from "@/components/Prices"
+import { formatFrom } from "@/lib/pricing"
 import QuoteWizard from "@/components/QuoteWizard"
 import { SiteHeader, SiteFooter } from "@/components/SiteChrome"
 
@@ -28,6 +30,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     openGraph: { title: service.metaTitle, description: service.metaDescription, url: `/${service.slug}`, images: [service.heroImage] },
   }
 }
+
+/** A "from" price: schema.org has no such field on Offer, only a minimum. */
+const minPrice = (huf: number) => ({ priceSpecification: { "@type": "PriceSpecification", minPrice: huf, priceCurrency: "HUF" } })
 
 const serif = { fontFamily: "var(--font-cormorant), Georgia, serif", fontWeight: 500 } as const
 
@@ -51,10 +56,11 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           url: absoluteUrl(`/${service.slug}`),
           provider: { "@id": businessId },
           areaServed: SITE.areaServed.map((name) => ({ "@type": "Place", name })),
+          ...(service.priceFrom ? { offers: { "@type": "Offer", ...minPrice(service.priceFrom) } } : {}),
           hasOfferCatalog: {
             "@type": "OfferCatalog",
             name: service.navLabel,
-            itemListElement: service.packages.map((p) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: p.name, description: p.desc } })),
+            itemListElement: service.packages.map((p) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: p.name, description: p.desc }, ...(p.priceFrom ? minPrice(p.priceFrom) : {}) })),
           },
         }}
       />
@@ -94,17 +100,20 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
 
         <section className="px-6 py-16 md:py-24" style={{ background: "#f5ede0" }}>
           <div className="max-w-6xl mx-auto">
-            <h2 className="text-3xl md:text-4xl text-[#2c2c2c] text-center mb-12" style={serif}>Választható csomagok</h2>
-            <div className="grid gap-6 md:grid-cols-3">
+            <h2 className="text-3xl md:text-4xl text-[#2c2c2c] text-center" style={serif}>Választható csomagok</h2>
+            {service.priceFrom && <p className="text-center text-lg text-[#8a6524] mt-3">{formatFrom(service.priceFrom)}</p>}
+            <div className="grid gap-6 md:grid-cols-3 mt-12">
               {service.packages.map((p) => (
                 <div key={p.name} className="bg-white p-8">
                   <div className="w-10 h-px mb-6 bg-[#C9A84C]" />
                   <h3 className="text-2xl text-[#2c2c2c] mb-3" style={serif}>{p.name}</h3>
                   <p className="text-sm text-[#5a5a5a] leading-relaxed">{p.desc}</p>
+                  {p.priceFrom && <p className="mt-5 text-lg text-[#8a6524]">{formatFrom(p.priceFrom)}</p>}
                 </div>
               ))}
             </div>
             <p className="text-center text-sm text-[#5a5a5a] mt-8">Az első konzultáció ingyenes; utána tételes, személyre szabott ajánlatot küldünk.</p>
+            <div className="max-w-3xl mx-auto mt-12"><TravelFees lang="hu" /></div>
           </div>
         </section>
 

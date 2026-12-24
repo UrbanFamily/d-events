@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     template: "%s | D-Events",
   },
   description:
-    "Wedding and event planning in Budapest and Pest County: weddings, corporate events, private celebrations and décor, with English-speaking coordination. Request a quote.",
+    "Wedding and event planning in Budapest and across Hungary: weddings, corporate events, private celebrations and décor, with English-speaking coordination. Request a quote.",
   applicationName: SITE.name,
   alternates: {
     canonical: "/en",

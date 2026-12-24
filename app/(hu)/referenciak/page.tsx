@@ -5,7 +5,7 @@ import { PORTFOLIO } from "@/lib/portfolio"
 
 export const metadata: Metadata = {
   title: "Referenciák – megvalósult esküvők és rendezvények",
-  description: "Esküvők és rendezvények, amelyeket a D-Events szervezett Budapesten és Pest megyében.",
+  description: "Esküvők és rendezvények, amelyeket a D-Events szervezett Budapesten és országszerte.",
   alternates: { canonical: "/referenciak" },
 }
 
